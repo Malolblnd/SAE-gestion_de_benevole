@@ -1,0 +1,19 @@
+meta {
+  name: Search events
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{url}}/api/events/search?query=vile
+  body: none
+  auth: inherit
+}
+
+params:query {
+  query: vile
+}
+
+settings {
+  encodeUrl: true
+}

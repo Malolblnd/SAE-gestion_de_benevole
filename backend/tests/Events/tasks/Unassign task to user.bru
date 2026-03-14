@@ -1,0 +1,27 @@
+meta {
+  name: Unassign task to user
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{url}}/api/events/task/unassign/{{id}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "task_id": "{{task_id}}"
+  }
+}
+
+vars:pre-request {
+  id: 
+  task_id: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Delete user
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{url}}/api/users
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users -- DELETE
+  
+  Permet de supprimer le compte de l'utilisateur actuellement connecté.
+  
+  La connexion est obligatoire, les cookies de connexions/XSRF doivent être présents.
+}

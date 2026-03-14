@@ -1,0 +1,15 @@
+meta {
+  name: Get all events
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{url}}/api/events
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

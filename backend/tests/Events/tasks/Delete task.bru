@@ -1,0 +1,20 @@
+meta {
+  name: Delete task
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{url}}/api/events/tasks/{{id}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  id: 1
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

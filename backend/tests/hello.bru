@@ -1,0 +1,25 @@
+meta {
+  name: hello
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/hello
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body: eq Hello
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Permet de tester la route hello et verifier si le serveur laravel backend est bien allumé
+}

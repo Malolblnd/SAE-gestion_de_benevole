@@ -1,0 +1,38 @@
+meta {
+  name: create event task
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/api/events/task
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "event_id": "{{event_id}}",
+    "name": "{{name}}",
+    "location": "{{location}}",
+    "description": "{{description}}",
+    "start": "{{start}}",
+    "end": "{{end}}",
+    "max_participants": "{{max_participants}}"
+  }
+}
+
+vars:pre-request {
+  event_id: 1
+  name: Organisation plage
+  location: la rochelle
+  description: il faut organiser la sortie
+  start: 2025-01-15T13:45
+  end: 2025-03-15T13:00
+  max_participants: 5
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

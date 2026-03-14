@@ -1,0 +1,46 @@
+meta {
+  name: Login
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{url}}/api/users/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "{{password}}"
+  }
+}
+
+vars:pre-request {
+  email: gio@gmail.com
+  password: 12345678
+}
+
+assert {
+  res.status: eq 200
+  res.body.message: eq ok
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users/login -- POST
+  
+  Permet de se connecter
+  
+  Le header X-XSRF-TOKEN est obligatoire.
+  Pour le récupérer:
+  - Lancer la requête get CSR
+  - Prendre la valeur XSRF-TOKEN du Set-Cookie des Header
+  - Mettre la valeur dans le script extractCSRF.js
+  - Copier la valeur de retour
+}

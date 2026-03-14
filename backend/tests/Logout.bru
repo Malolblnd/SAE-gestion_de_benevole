@@ -1,0 +1,27 @@
+meta {
+  name: Logout
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{url}}/api/users/logout
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users/logout -- POST
+  
+  Permet de se déconnecter.
+  Supprime le remember_token et cookies de connexions.
+}

@@ -1,0 +1,16 @@
+meta {
+  name: Get invalid user
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{url}}/api/users/invalid
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

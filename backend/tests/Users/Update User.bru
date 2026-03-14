@@ -1,0 +1,46 @@
+meta {
+  name: Update User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/api/users/update
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "{{name}}",
+    "lastname": "{{lastname}}",
+    "phone": "{{phone}}"
+  }
+}
+
+vars:pre-request {
+  name: 
+  lastname: 
+  phone: 
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users/update -- POST
+  
+  Permet de modifier les données de l'utilisateur actuellement connecté.
+  
+  La connexion est obligatoire, les cookies de connexions/XSRF doivent être présents.
+  
+  Entrées: name, lastname, phone
+  
+  Toutes les données d'entrées sont requises, même celles non modifiées.
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Delete user by id
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{url}}/api/users/{{id}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  id: 15
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users/id -- DELETE
+  
+  
+  Permet de supprimer un compte utilisateur
+  
+  La connexion est obligatoire, les cookies de connexions/XSRF doivent être présents.
+  
+  L'utilisateur doit être admin poir supprimer un autre compte utilisateur.
+  
+  Entrée: id
+}

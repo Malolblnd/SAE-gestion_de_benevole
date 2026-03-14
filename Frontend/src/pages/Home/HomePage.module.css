@@ -1,0 +1,14 @@
+.allContent{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 80px;
+}
+
+@media (max-width: 768px) {
+    .allContent{
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+}

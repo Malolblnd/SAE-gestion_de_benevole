@@ -1,0 +1,29 @@
+meta {
+  name: Update event
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{url}}/api/events/{{id}}/update
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "{{name}}",
+    "description": "{{description}}"
+  }
+}
+
+vars:pre-request {
+  id: 1
+  name: BLAAHHHH
+  description: DADADADADDA
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

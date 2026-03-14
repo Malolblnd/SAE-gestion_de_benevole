@@ -1,0 +1,52 @@
+.input {
+    border: 1px solid rgba(200, 200, 200, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #000;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    width: fit-content;
+    padding: 8px 10px 8px 10px;
+    height: fit-content;
+}
+
+.input::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.input:focus {
+    border-color: rgba(200, 200, 200, 0.6);
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.38);
+}
+
+.rounded {
+    border-radius: 25px;
+}
+
+.square {
+    border-radius: 12px;
+}
+
+.passwordContainer {
+    position: relative;
+    width: 100%;
+}
+
+.passwordInput {
+    width: 100%;
+}
+
+.passwordBtn {
+    position: absolute;
+    width: 30px;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}

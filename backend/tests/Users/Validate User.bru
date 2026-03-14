@@ -1,0 +1,32 @@
+meta {
+  name: Validate User
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{url}}/api/users/{{id}}/validate
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  id: 13
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users/id/validate  -- POST
+  
+  Permet de valider l'inscription d'un nouvel utilisateur.
+  
+  La connexion est obligatoire, les cookies de connexions/XSRF doivent être présents.
+  
+  L'utilisateur doit être admin pour valider un autre utilisateur
+  
+  Entrée: id: identifiant de l'utilisateur qui va être validé.
+}

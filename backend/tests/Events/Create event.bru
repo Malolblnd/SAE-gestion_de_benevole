@@ -1,0 +1,49 @@
+meta {
+  name: Create event
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/api/events/create
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "{{name}}",
+    "description": "{{description}}",
+    "start": "{{start}}",
+    "end": "{{end}}"
+  }
+}
+
+vars:pre-request {
+  name: Plage
+  description: La rochelle
+  start: 2025-01-15T13:45
+  end: 2025-03-15T13:00
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /events/create -- POST
+  
+  Permet de créer un événement.
+  
+  La connexion est obligatoire, les cookies de connexions/XSRF doivent être présents.
+  
+  L'utilisateur doit être admin pour créer un événement
+  
+  Entrée: nom, description
+  
+}

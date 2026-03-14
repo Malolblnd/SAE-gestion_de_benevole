@@ -1,0 +1,32 @@
+meta {
+  name: Get User
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/users/{{id}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  id: 2398
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  # /users/id -- GET
+  
+  Permet de récupérer les informations d'un utilisateur.
+  Authetification demandée
+  Cookies de connexion/XSRF requis.
+  
+  /api/users/{ID}
+  
+  ID = Identifiant de l'utilisateur cible
+}

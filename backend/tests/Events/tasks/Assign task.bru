@@ -1,0 +1,26 @@
+meta {
+  name: Assign task
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/api/events/task/assign
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "task_id": "{{taskId}}"
+  }
+}
+
+vars:pre-request {
+  taskId: 1
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
